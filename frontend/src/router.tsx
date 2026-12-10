@@ -1,4 +1,5 @@
 import { createBrowserRouter, Navigate, type RouteObject } from "react-router";
+import { ErrorFallback } from "./components/ErrorFallback";
 import { Layout } from "./components/Layout";
 import { GuestOnly, HOME_PATH, RequireAuth } from "./features/auth/RouteGuards";
 import { AccountPage } from "./pages/AccountPage";
@@ -36,4 +37,5 @@ export const routes: RouteObject[] = [
   { path: "*", element: <Navigate to={HOME_PATH} replace /> },
 ];
 
-export const createAppRouter = () => createBrowserRouter(routes);
+export const createAppRouter = () =>
+  createBrowserRouter([{ errorElement: <ErrorFallback />, children: routes }]);

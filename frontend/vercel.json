@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/v1/:path*", "destination": "https://mycal-ky0621-be.vercel.app/v1/:path*" },
+    { "source": "/v1/:path*", "destination": "https://mycal-ky0621-be-one.vercel.app/v1/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

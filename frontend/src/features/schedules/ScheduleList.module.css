@@ -1,0 +1,118 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.toggle {
+  flex: none;
+  display: inline-flex;
+  justify-content: center;
+  width: var(--control-height);
+}
+
+.open {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 150px 88px 120px;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-1);
+  font: inherit;
+  font-size: var(--font-size-md);
+  color: var(--color-text);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.open:hover {
+  background: var(--color-bg-subtle);
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  margin: 0 6px;
+  border-radius: 50%;
+}
+
+.title,
+.provider {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.period {
+  color: var(--color-text-muted);
+}
+
+.status {
+  justify-self: start;
+  padding: 2px var(--space-2);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+}
+
+.notStarted {
+  color: var(--status-not-started-text);
+  background: var(--status-not-started-bg);
+}
+
+.inProgress {
+  color: var(--status-in-progress-text);
+  background: var(--status-in-progress-bg);
+}
+
+.done {
+  color: var(--status-done-text);
+  background: var(--status-done-bg);
+}
+
+.overdue {
+  color: var(--status-overdue-text);
+  background: var(--status-overdue-bg);
+}
+
+@media (max-width: 767px) {
+  .open {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon title title"
+      ". period status"
+      ". provider provider";
+  }
+
+  .open > :nth-child(1) {
+    grid-area: icon;
+  }
+
+  .title {
+    grid-area: title;
+  }
+
+  .period {
+    grid-area: period;
+  }
+
+  .status {
+    grid-area: status;
+  }
+
+  .provider {
+    grid-area: provider;
+  }
+}

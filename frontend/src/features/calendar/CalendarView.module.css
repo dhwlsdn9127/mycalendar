@@ -1,0 +1,86 @@
+/* FullCalendar classic 테마의 팔레트 변수를 9-style 토큰으로 덮어쓴다(색 하드코딩 금지). */
+.root {
+  --fc-classic-primary: var(--color-primary);
+  --fc-classic-event: var(--color-primary);
+  --fc-classic-event-contrast: var(--color-text-on-primary);
+  --fc-classic-background: var(--color-bg);
+  --fc-classic-foreground: var(--color-text);
+  --fc-classic-muted-foreground: var(--color-text-muted);
+  --fc-classic-faint-foreground: var(--color-text-muted);
+  --fc-classic-border: var(--color-border);
+  --fc-classic-strong-border: var(--color-border-strong);
+  --fc-classic-today: var(--color-bg-today);
+  --fc-classic-now: var(--color-danger);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.time {
+  font-weight: var(--font-weight-regular);
+}
+
+.title {
+  font-weight: var(--font-weight-bold);
+}
+
+.recur {
+  font-weight: var(--font-weight-bold);
+}
+
+.prefix {
+  font-weight: var(--font-weight-bold);
+}
+
+/* 공유받은 일정: 제공자 색 18% 연한 바탕 + 왼쪽 4px 세로선 + #222 글자(9-style 3.3). 내 일정(채운 막대)과 모양이 다르다. */
+.root :global(.mc-provider-0) {
+  --mc-line: var(--provider-1);
+}
+.root :global(.mc-provider-1) {
+  --mc-line: var(--provider-2);
+}
+.root :global(.mc-provider-2) {
+  --mc-line: var(--provider-3);
+}
+.root :global(.mc-provider-3) {
+  --mc-line: var(--provider-4);
+}
+.root :global(.mc-provider-4) {
+  --mc-line: var(--provider-5);
+}
+.root :global(.mc-provider-5) {
+  --mc-line: var(--provider-6);
+}
+
+.root :global(.mc-shared) {
+  --fc-event-color: color-mix(
+    in srgb,
+    var(--mc-line) 18%,
+    var(--color-bg)
+  ) !important; /* FC가 인라인으로 넣는 값을 이긴다 */
+  --fc-event-contrast-color: var(--color-text) !important;
+  box-shadow: inset 4px 0 0 var(--mc-line);
+}
+
+/* 모바일 월 뷰: 날짜 아래에 점(1~2건) 또는 `N건` */
+.cellTop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.count {
+  font-size: var(--font-size-xs);
+  color: var(--color-primary);
+}

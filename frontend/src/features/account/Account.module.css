@@ -1,0 +1,27 @@
+.dialogBody {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.confirmText {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+}
+
+.error {
+  margin: 0;
+  color: var(--color-danger);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+@media (max-width: 767px) {
+  .actions > * {
+    flex: 1;
+  }
+}

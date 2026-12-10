@@ -1,0 +1,83 @@
+.page {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.nav,
+.views {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.views {
+  margin-left: auto;
+}
+
+.toggle {
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-md);
+  color: var(--color-text);
+  background: var(--color-toggle-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.toggle[aria-pressed="true"] {
+  color: var(--color-text-on-primary);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.empty {
+  margin: 0;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .views {
+    margin-left: 0;
+  }
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.side {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.side:empty {
+  display: none;
+}
+
+.main {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* 데스크톱: 왼쪽 사이드바 필터. 태블릿·모바일은 FilterSheet. */
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  }
+}

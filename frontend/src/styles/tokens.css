@@ -1,0 +1,128 @@
+/*
+ * 디자인 토큰(docs/9-style.md 3장). 컴포넌트는 이 변수만 쓰고 색 값을 직접 쓰지 않는다.
+ *
+ * 반응형 브레이크포인트(NFR-08): 태블릿 768px, 데스크톱 1024px.
+ * CSS 변수는 @media 조건에 쓸 수 없으므로 각 CSS Module에 숫자를 그대로 쓴다.
+ *   모바일  : max-width: 767px
+ *   태블릿  : min-width: 768px
+ *   데스크톱: min-width: 1024px
+ * 아래 변수는 문서화 목적이다.
+ */
+:root {
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+
+  /* 기본(브랜드·중립) */
+  --color-primary: #6d5bf0;
+  --color-primary-hover: #5a49d6;
+  --color-primary-weak: #d2cbfd;
+  --color-bg: #ffffff;
+  --color-bg-subtle: #f2f2f2;
+  --color-bg-today: #f5fbfd;
+  --color-border: #ececec;
+  --color-border-strong: #c6c6c6;
+  --color-text: #222222;
+  --color-text-muted: #767676;
+  --color-text-on-primary: #ffffff;
+
+  /* 상태·요일 */
+  --color-holiday: #d93036;
+  --color-holiday-bg: #fb4b4c;
+  --color-danger: #d93036;
+  --color-danger-bg: #fdeceb;
+  --color-badge: #e1523a;
+  --color-success: #1a7f4b;
+  --color-warning: #b26a00;
+  --color-disabled-bg: #e5e5e5;
+  --color-disabled-text: #9a9a9a;
+  --color-toggle-bg: #f8f8f8;
+  --color-today-border: #828585;
+  --color-overlay: rgba(0, 0, 0, 0.4);
+
+  /* 진행 상태 라벨 */
+  --status-not-started-text: #555555;
+  --status-not-started-bg: #f2f2f2;
+  --status-in-progress-text: #4a3ccb;
+  --status-in-progress-bg: #ece9fe;
+  --status-done-text: #1a7f4b;
+  --status-done-bg: #e3f4ea;
+  --status-overdue-text: #d93036;
+  --status-overdue-bg: #fdeceb;
+
+  /* 카테고리 색(내 일정) 12색: 바탕 / 글자(대비 4.5:1 이상) */
+  --category-1: #ba8ef4;
+  --category-2: #e4617a;
+  --category-3: #e0744e;
+  --category-4: #d9a400;
+  --category-5: #3fa66b;
+  --category-6: #1fa3a3;
+  --category-7: #3d7ff0;
+  --category-8: #4b55c9;
+  --category-9: #b4469a;
+  --category-10: #9a6b4a;
+  --category-11: #8aa63a;
+  --category-12: #7a8794;
+  --category-text-dark: #1f1f1f;
+  --category-text-light: #ffffff;
+  --category-1-text: var(--category-text-dark);
+  --category-2-text: var(--category-text-dark);
+  --category-3-text: var(--category-text-dark);
+  --category-4-text: var(--category-text-dark);
+  --category-5-text: var(--category-text-dark);
+  --category-6-text: var(--category-text-dark);
+  --category-7-text: var(--category-text-dark);
+  --category-8-text: var(--category-text-light);
+  --category-9-text: var(--category-text-light);
+  --category-10-text: var(--category-text-light);
+  --category-11-text: var(--category-text-dark);
+  --category-12-text: var(--category-text-dark);
+
+  /* 제공자 색(공유받은 일정) 6색 */
+  --provider-1: #0b7285;
+  --provider-2: #a61e4d;
+  --provider-3: #5f3dc4;
+  --provider-4: #2b8a3e;
+  --provider-5: #e8590c;
+  --provider-6: #364fc7;
+
+  /* 타이포그래피 */
+  --font-family:
+    "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --line-height: 1.5;
+
+  /* 간격(4px 배수) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* 크기·모양 */
+  --header-height: 42px;
+  --sidebar-width: 204px;
+  --bottom-nav-height: 56px;
+  --control-height: 28px;
+  --cell-min-height: 126px;
+  --form-max-width: 640px;
+  --auth-card-max-width: 400px;
+  --modal-max-width: 480px;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --shadow-popup: 0 4px 16px rgba(0, 0, 0, 0.16);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --control-height: 44px;
+    --cell-min-height: 64px;
+  }
+}

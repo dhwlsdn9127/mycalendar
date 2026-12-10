@@ -1,0 +1,47 @@
+{
+  "name": "mycalendar-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "node --env-file=.env --watch src/server.ts",
+    "start": "node src/server.ts",
+    "migrate": "node --env-file=.env scripts/migrate.ts",
+    "seed:scale": "node --env-file=.env scripts/seed-scale.ts",
+    "migrate:test": "node --env-file=.env.test scripts/migrate.ts",
+    "test": "npm run migrate:test && node --env-file=.env.test --test --test-concurrency=1 \"test/**/*.test.ts\"",
+    "test:e2e": "bash test/e2e/scenarios.sh",
+    "lint": "eslint . && prettier --check src scripts test",
+    "format": "prettier --write src scripts test",
+    "check": "npm run lint && tsc --noEmit && npm test"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^9.0.0",
+    "jose": "^6.3.1",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "swagger-ui-express": "^5.0.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/supertest": "^7.2.1",
+    "@types/swagger-ui-express": "^4.1.8",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
+    "supertest": "^7.3.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}

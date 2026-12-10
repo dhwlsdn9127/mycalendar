@@ -1,0 +1,116 @@
+.body {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.provider {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-muted);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--font-size-lg);
+  overflow-wrap: anywhere;
+}
+
+.status {
+  flex: none;
+  height: 20px;
+  padding: 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  line-height: 20px;
+  border-radius: 10px;
+}
+
+.notStarted {
+  color: var(--status-not-started-text);
+  background: var(--status-not-started-bg);
+}
+
+.inProgress {
+  color: var(--status-in-progress-text);
+  background: var(--status-in-progress-bg);
+}
+
+.done {
+  color: var(--status-done-text);
+  background: var(--status-done-bg);
+}
+
+.overdue {
+  color: var(--status-overdue-text);
+  background: var(--status-overdue-bg);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+
+.fields dt {
+  color: var(--color-text-muted);
+}
+
+.fields dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.memo {
+  white-space: pre-wrap;
+}
+
+.notice {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-warning);
+  background: var(--color-bg-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.confirm {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-danger-bg);
+  border-radius: var(--radius-sm);
+}
+
+.confirm p {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+}
+
+.confirm .error {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-danger);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+@media (max-width: 767px) {
+  .actions {
+    justify-content: stretch;
+  }
+
+  .actions > * {
+    flex: 1;
+  }
+}

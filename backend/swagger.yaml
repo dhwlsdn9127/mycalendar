@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: MyCalendar API
-  version: 1.0.0
+  version: 1.1.0
   description: |
     MyCalendar 백엔드 REST API 명세. 인증된 사용자가 개인 일정을 카테고리별로 관리하고,
     요청·승인 방식으로 다른 사용자의 일정을 구독해 함께 조회한다.
@@ -81,7 +81,17 @@ info:
     | 버전 | 날짜 | 작성자 | 변경 내용 |
     |------|------|--------|-----------|
     | 1.0.0 | 2026-12-09 | Claude | 최초 작성 |
+    | 1.0.1 | 2026-12-09 | Claude | 설명 보강: 일정 목록 `from`·`to` 한쪽만 주면 400, 일정 목록 동률 정렬·종일 종료 기준, 캘린더 회차 정렬 순서 |
+    | 1.1.0 | 2026-12-09 | Claude | `GET /health`에 `checks`(database) 추가, 연결 실패 시 500 대신 503 |
   x-changelog:
+    - version: 1.1.0
+      date: '2026-12-09'
+      author: Claude
+      changes: 'GET /health 응답에 checks.database(up/down) 추가, 점검 실패 시 500 대신 503 {status:down}'
+    - version: 1.0.1
+      date: '2026-12-09'
+      author: Claude
+      changes: '설명 보강(동작 변경 없음): 일정 목록 from·to 한쪽만 주면 400(빠진 쪽 REQUIRED), 일정 목록 동률은 scheduleId 오름차순이며 sort=end에서 종일은 종료일 24:00 기준, 캘린더 items는 회차 시작 오름차순·동률 scheduleId 오름차순'
     - version: 1.0.0
       date: '2026-12-09'
       author: Claude
@@ -122,23 +132,23 @@ paths:
       operationId: getHealth
       summary: 헬스 체크
       description: |
-        DB 연결까지 확인한다(PR-52). 인증이 필요 없다.
+        외부 리소스(현재는 DB) 연결까지 확인한다(PR-52). 인증이 필요 없다.
+        점검마다 3초 안에 응답이 없으면 `down`으로 본다. 오류 내용은 응답에 싣지 않는다.
       security: []
       x-priority: P0
       responses:
         '200':
-          description: 정상
+          description: 모든 점검 항목이 정상
           content:
             application/json:
               schema:
-                type: object
-                required: [status]
-                properties:
-                  status:
-                    type: string
-                    enum: [ok]
-        '500':
-          $ref: '#/components/responses/InternalError'
+                $ref: '#/components/schemas/Health'
+        '503':
+          description: 하나 이상의 점검 항목이 비정상
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
 
   /v1/auth/signup:
     post:
@@ -503,7 +513,11 @@ paths:
         - `APPROVED` 공유의 제공자가 아닌 `providerId`나 내 카테고리가 아닌 `categoryId`는 오류가 아니다. 결과에 아무것도 더해지지 않을 뿐이다.
         - 기간(`from`~`to`)은 겹침 기준이며 경계 접촉도 포함한다. 조회 기간은 `from` 00:00부터 `to` 24:00까지로 본다. 반복 일정은 겹치는 회차가 하나라도 있으면 1건으로 포함한다(BR-25, Q-18).
 
+        - `from`과 `to`는 함께 준다. 한쪽만 주면 400이고, 빠진 쪽이 `fields.<빠진 쪽> = REQUIRED`다.
+
         정렬: 기본값은 시작 일시 오름차순이다(BR-27). 정렬 기준 선택은 P1이다(FR-24).
+        - 정렬 값이 같으면 방향과 관계없이 `scheduleId` 오름차순이다.
+        - `sort=end`에서 종일 일정의 종료 일시는 종료일 24:00으로 본다. `sort=start`에서 종일 일정의 시작 일시는 시작일 00:00이다.
         - 권한: 로그인 사용자(가시성 규칙 적용)
         - 관련: FR-19, FR-20, FR-24 / UC-07 / BR-11, BR-16, BR-17, BR-19, BR-22, BR-25, BR-27 / SC-07, SC-08, SC-14
       x-priority: P0
@@ -798,6 +812,7 @@ paths:
         화면 기간(`from`~`to`)과 겹치는 회차만 펼쳐서 준다. 반복이 아닌 일정은 회차 1개로 준다(BR-12).
         펼칠 때 해당 날짜가 없는 달·해(31일, 2/29)는 건너뛴다(BR-10, Q-20). 반복 회차 계산은 서버에서만 하고 클라이언트는 하지 않는다(PR-03).
         진행 상태는 일정 단위로 한 번 판정하므로 같은 반복 일정의 모든 회차가 같은 값을 가진다.
+        `items`는 회차 시작 일시 오름차순이고, 같으면 `scheduleId` 오름차순이다.
         카테고리·제공자 체크박스(BR-23)는 다시 요청하지 않고 클라이언트가 응답을 걸러서 처리한다. 그래서 이 API에는 필터 파라미터가 없다(6-arch 2.2).
         - 기간은 `from`과 `to`를 포함해 최대 62일이다. 넘으면 400(`fields.to = TOO_LONG`)이다(PR-15).
         - `from`이 `to`보다 늦으면 400(`fields.to = END_BEFORE_START`)이다.
@@ -1328,6 +1343,21 @@ components:
               message: internal server error
 
   schemas:
+    Health:
+      type: object
+      required: [status, checks]
+      properties:
+        status:
+          type: string
+          enum: [ok, down]
+        checks:
+          type: object
+          description: 외부 리소스별 연결 상태
+          required: [database]
+          properties:
+            database:
+              type: string
+              enum: [up, down]
     ErrorCode:
       type: string
       description: 오류 코드(PR-25). 코드는 추가될 수 있으므로 모르는 코드는 HTTP 상태로 처리한다.

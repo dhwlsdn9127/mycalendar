@@ -1,0 +1,27 @@
+.form {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* 라벨 높이만큼 내려 입력 칸과 줄을 맞춘다 */
+.submit {
+  margin-top: calc(var(--font-size-md) * var(--line-height) + var(--space-1));
+}
+
+@media (max-width: 767px) {
+  .form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .submit {
+    margin-top: 0;
+  }
+}

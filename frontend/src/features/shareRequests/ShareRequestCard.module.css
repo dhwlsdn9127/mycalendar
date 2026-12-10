@@ -1,0 +1,80 @@
+.card {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.who {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.status {
+  padding: 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+  color: var(--status-not-started-text);
+  background: var(--status-not-started-bg);
+}
+
+.REQUESTED {
+  color: var(--status-in-progress-text);
+  background: var(--status-in-progress-bg);
+}
+
+.APPROVED {
+  color: var(--status-done-text);
+  background: var(--status-done-bg);
+}
+
+.date {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+}
+
+/* 줄바꿈 유지. 내용은 텍스트로만 렌더링한다. */
+.message {
+  margin: var(--space-2) 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.more {
+  margin-top: var(--space-1);
+  padding: 0;
+  font: inherit;
+  font-size: var(--font-size-md);
+  color: var(--color-primary);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.categories {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-md);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}

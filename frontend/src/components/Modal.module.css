@@ -1,0 +1,100 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-overlay);
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--modal-max-width);
+  max-height: 90vh;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-popup);
+}
+
+.header {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  overflow-wrap: anywhere;
+}
+
+.body {
+  padding: var(--space-4);
+  overflow-y: auto;
+}
+
+/* 모바일: 전체 화면, 닫기(뒤로 가기)는 왼쪽 위 */
+@media (max-width: 767px) {
+  .overlay {
+    align-items: stretch;
+  }
+
+  .dialog {
+    max-width: none;
+    max-height: none;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .header {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+}
+
+/* 시트·패널: 모바일은 아래에서 올라오는 하단 시트 */
+@media (max-width: 767px) {
+  .overlay:has(.sheet, .panel) {
+    align-items: flex-end;
+  }
+
+  .dialog.sheet,
+  .dialog.panel {
+    height: auto;
+    max-height: 85vh;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+  }
+}
+
+/* 태블릿: 필터는 왼쪽 슬라이드 패널 */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .overlay:has(.panel) {
+    justify-content: flex-start;
+  }
+
+  .dialog.panel {
+    height: 100%;
+    max-height: none;
+    border-radius: 0;
+    animation: slide-in 0.2s ease-out;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog.panel {
+    animation: none;
+  }
+}

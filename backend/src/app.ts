@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import cors from "cors";
 import express from "express";
-import helmet from "helmet";
+import helmetImport from "helmet";
 import swaggerUi from "swagger-ui-express";
 import { parse } from "yaml";
 import { config } from "./config.ts";
@@ -10,6 +10,11 @@ import { pool } from "./db.ts";
 import { logger } from "./lib/logger.ts";
 import { errorHandler } from "./middleware/errorHandler.ts";
 import { v1Router } from "./v1Router.ts";
+
+// Vercel 빌드는 helmet 타입을 CJS(.d.cts)로 해석해 default가 네임스페이스가 되므로 두 경우 모두 받는다.
+const helmet =
+  (helmetImport as unknown as { default?: typeof helmetImport }).default ??
+  helmetImport;
 
 const app = express();
 
